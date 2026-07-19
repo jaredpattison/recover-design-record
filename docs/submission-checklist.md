@@ -25,7 +25,7 @@ Deadline: **Tuesday, July 21, 2026 at 5:00 PM PT**.
 - [ ] Open and inspect one real docs-only demo PR; do not merge it.
 - [ ] Confirm no session media or `.design-record/` artifacts appear in that PR.
 - [ ] Record a public voiceover demo no longer than three minutes.
-- [ ] Show installation, explicit `$recover-design-record` invocation, GPT-5.6 use, both gates, repository conflict, Mermaid/ADR, and PR boundary.
+- [ ] Show installation, explicit `$recover-design-record:recover-design-record` `[Skill]` invocation, GPT-5.6 use, both gates, repository conflict, Mermaid/ADR, and PR boundary.
 - [ ] Upload to YouTube and test the public link in an incognito window.
 - [ ] Run `/feedback` in the primary Codex development session and save the returned Session ID.
 - [ ] Create Devpost entry, select Developer Tools, add public repo/demo links, disclose staged fixture, and document existing versus Build Week work.

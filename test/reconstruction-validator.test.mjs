@@ -140,6 +140,19 @@ test("requires spoken selection to identify the decision claim", () => {
   ]);
 });
 
+test("does not bind a decision through generic domain words alone", () => {
+  const mismatchedBundle = structuredClone(bundle);
+  mismatchedBundle.evidence.find((evidence) => evidence.id === "transcript-13").text =
+    "Agreed. Use SQS for image jobs.";
+  const reconstruction = structuredClone(validReconstruction);
+  reconstruction.claims[0].text = "Use Kafka for image jobs.";
+  reconstruction.claims[0].evidenceIds = ["transcript-13", "frame-07"];
+
+  assert.deepEqual(validateReconstruction(reconstruction, mismatchedBundle), [
+    "decision decision-1 spoken selection does not identify the claim",
+  ]);
+});
+
 test("rejects missing evidence and decisions without transcript corroboration", () => {
   const reconstruction = structuredClone(validReconstruction);
   reconstruction.claims[0].evidenceIds = ["frame-07", "missing-evidence"];

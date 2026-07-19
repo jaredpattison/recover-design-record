@@ -14,6 +14,8 @@ const NON_IDENTIFYING_WORDS = new Set([
   "the", "and", "for", "with", "from", "into", "after", "before", "behind",
   "this", "that", "these", "those", "use", "move", "put", "place", "will",
   "agree", "agreed", "sounds", "good", "approve", "approved", "accept", "accepted",
+  "image", "images", "job", "jobs", "service", "services", "component", "components",
+  "system", "systems", "process", "processing", "design", "architecture",
 ]);
 
 function meaningfulTerms(value) {
@@ -27,7 +29,8 @@ function meaningfulTerms(value) {
 function spokenEvidenceIdentifiesClaim(claimText, transcriptEvidence) {
   const claimTerms = meaningfulTerms(claimText);
   const spokenTerms = meaningfulTerms(transcriptEvidence.map((evidence) => evidence.text).join(" "));
-  return [...claimTerms].some((term) => spokenTerms.has(term));
+  const sharedTermCount = [...claimTerms].filter((term) => spokenTerms.has(term)).length;
+  return sharedTermCount >= Math.min(2, claimTerms.size) && claimTerms.size > 0;
 }
 
 function printableId(id) {
