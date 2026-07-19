@@ -120,11 +120,23 @@ test("does not treat deliberation or an explicit non-decision as selection", () 
 test("accepts ordinary spoken agreement as explicit selection", () => {
   const agreementBundle = structuredClone(bundle);
   agreementBundle.evidence.find((evidence) => evidence.id === "transcript-13").text =
-    "Sounds good. Sharp goes after the queue.";
+    "Sounds good. Sharp goes after the managed queue.";
   const reconstruction = structuredClone(validReconstruction);
   reconstruction.claims[0].evidenceIds = ["transcript-13", "frame-07"];
 
   assert.deepEqual(validateReconstruction(reconstruction, agreementBundle), []);
+});
+
+test("matches simple spoken inflections when binding a decision", () => {
+  const inflectedBundle = structuredClone(bundle);
+  inflectedBundle.evidence.find((evidence) => evidence.id === "transcript-13").text =
+    "Agreed. Sharp runs in the worker after the managed queue.";
+  const reconstruction = structuredClone(validReconstruction);
+  reconstruction.claims[0].text =
+    "Sharp image processing will run in a worker after the managed queue.";
+  reconstruction.claims[0].evidenceIds = ["transcript-13", "frame-07"];
+
+  assert.deepEqual(validateReconstruction(reconstruction, inflectedBundle), []);
 });
 
 test("requires spoken selection to identify the decision claim", () => {
@@ -146,6 +158,18 @@ test("does not bind a decision through generic domain words alone", () => {
     "Agreed. Use SQS for image jobs.";
   const reconstruction = structuredClone(validReconstruction);
   reconstruction.claims[0].text = "Use Kafka for image jobs.";
+  reconstruction.claims[0].evidenceIds = ["transcript-13", "frame-07"];
+
+  assert.deepEqual(validateReconstruction(reconstruction, mismatchedBundle), [
+    "decision decision-1 spoken selection does not identify the claim",
+  ]);
+});
+
+test("requires spoken selection to identify every specific claim term", () => {
+  const mismatchedBundle = structuredClone(bundle);
+  mismatchedBundle.evidence.find((evidence) => evidence.id === "transcript-13").text =
+    "Agreed. Move the metadata database behind the managed queue.";
+  const reconstruction = structuredClone(validReconstruction);
   reconstruction.claims[0].evidenceIds = ["transcript-13", "frame-07"];
 
   assert.deepEqual(validateReconstruction(reconstruction, mismatchedBundle), [

@@ -18,11 +18,19 @@ const NON_IDENTIFYING_WORDS = new Set([
   "system", "systems", "process", "processing", "design", "architecture",
 ]);
 
+function normalizeTerm(word) {
+  if (word.length > 4 && word.endsWith("ies")) return `${word.slice(0, -3)}y`;
+  if (word.length > 3 && word.endsWith("s") && !word.endsWith("ss")) {
+    return word.slice(0, -1);
+  }
+  return word;
+}
+
 function meaningfulTerms(value) {
   return new Set(
-    (String(value).toLowerCase().match(/[a-z0-9]+/g) ?? []).filter(
-      (word) => word.length >= 3 && !NON_IDENTIFYING_WORDS.has(word),
-    ),
+    (String(value).toLowerCase().match(/[a-z0-9]+/g) ?? [])
+      .map(normalizeTerm)
+      .filter((word) => word.length >= 3 && !NON_IDENTIFYING_WORDS.has(word)),
   );
 }
 
@@ -30,7 +38,7 @@ function spokenEvidenceIdentifiesClaim(claimText, transcriptEvidence) {
   const claimTerms = meaningfulTerms(claimText);
   const spokenTerms = meaningfulTerms(transcriptEvidence.map((evidence) => evidence.text).join(" "));
   const sharedTermCount = [...claimTerms].filter((term) => spokenTerms.has(term)).length;
-  return sharedTermCount >= Math.min(2, claimTerms.size) && claimTerms.size > 0;
+  return claimTerms.size > 0 && sharedTermCount === claimTerms.size;
 }
 
 function printableId(id) {
