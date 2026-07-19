@@ -1,0 +1,22 @@
+{
+  "name": "recover-design-record",
+  "version": "0.1.0",
+  "description": "Recover architecture decisions from recorded design sessions.",
+  "license": "MIT",
+  "author": {
+    "name": "Recover Design Record"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Recover Design Record Plugin",
+    "shortDescription": "Recover architecture intent from recorded sessions.",
+    "longDescription": "Reconstruct reviewed architecture decisions from a recorded physical design session, then prepare evidence-backed documentation for approval.",
+    "developerName": "Recover Design Record",
+    "category": "Productivity",
+    "capabilities": ["Read session evidence", "Assess repositories", "Write documentation", "Open approved pull requests"],
+    "defaultPrompt": "Invoke $recover-design-record:recover-design-record to recover a design record from a recorded architecture session.",
+    "brandColor": "#101828",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "semanticApprovedAt": "2026-07-18T13:00:00.000Z",
+  "architecture": {
+    "nodes": [
+      { "id": "api", "label": "API", "evidenceIds": ["frame-001"] },
+      { "id": "cache", "label": "Cache", "evidenceIds": ["frame-001"] }
+    ],
+    "edges": [
+      { "id": "edge-api-cache", "from": "api", "to": "cache", "label": "proposed", "evidenceIds": ["transcript-001", "frame-001"] }
+    ]
+  },
+  "claims": [
+    {
+      "id": "proposal-cache",
+      "kind": "proposal",
+      "text": "Place a cache after the API.",
+      "confidence": "high",
+      "approved": true,
+      "evidenceIds": ["transcript-001", "frame-001"]
+    },
+    {
+      "id": "question-cache-ownership",
+      "kind": "unresolved-question",
+      "text": "Who owns cache invalidation?",
+      "confidence": "high",
+      "approved": true,
+      "evidenceIds": ["transcript-002"]
+    }
+  ]
+}

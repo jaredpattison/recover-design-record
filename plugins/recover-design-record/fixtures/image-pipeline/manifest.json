@@ -1,0 +1,21 @@
+{
+  "name": "image-pipeline",
+  "title": "Process image variants asynchronously",
+  "date": "2026-07-18",
+  "outputPath": "docs/adr/0001-process-images-asynchronously.md",
+  "bundle": "session-bundle.json",
+  "reconstruction": "session-reconstruction.json",
+  "reviewedRecord": "reviewed-design-record.json",
+  "assessment": "repository-assessment.json",
+  "provenance": "run-provenance.json",
+  "hashes": {
+    "session-bundle.json": "b2520e2f3407adaab331b4a90376fc609635469cd047faefabe64c6ed542a15b",
+    "session-reconstruction.json": "15eddea515760a6695e7bba08b32012a1918252ad3be696fe053e5d3ca255960",
+    "reviewed-design-record.json": "31aa7b367293fb38aecfab4a4cefe4a856bf3c22997d1b3336d691f78e493c55",
+    "repository-assessment.json": "23d125d3e03d6c6c75c91712ac1397cbf41b5129664680f2e67192e32ce300fe",
+    "run-provenance.json": "ffe91066e55557f1be8e182046efda280cb8eceb66065d66e1199cb0cb9a874e",
+    "frames/frame-07.jpg": "2aeabf8bbee203aa5b38cf1211cb88f699bc42428b8eddab7bcad6bb9ba0f75e",
+    "frames/frame-10.jpg": "2c2e804fad32ea12e71d541035d7d2f0fcd29760775b485f2941b9e769e93bb3",
+    "session.mp4": "a144f64e7a4dbebde52cce4c58eb26b195f7e6c50dd4d7f12be7002b2368c534"
+  }
+}

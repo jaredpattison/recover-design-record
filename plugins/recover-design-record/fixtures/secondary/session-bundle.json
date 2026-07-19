@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "session": {
+    "id": "secondary-cache-session",
+    "durationMs": 90000,
+    "videoPath": "session.mp4"
+  },
+  "evidence": [
+    {
+      "id": "transcript-001",
+      "type": "transcript",
+      "startMs": 20000,
+      "endMs": 26000,
+      "speaker": "Engineer",
+      "text": "We could put this cache after the API, but we have not decided."
+    },
+    {
+      "id": "transcript-002",
+      "type": "transcript",
+      "startMs": 50000,
+      "endMs": 57000,
+      "speaker": "Architect",
+      "text": "Cache ownership and invalidation are still open."
+    },
+    {
+      "id": "frame-001",
+      "type": "frame",
+      "timeMs": 23000,
+      "path": "frames/frame-001.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "325d77c2ca889d44adb0b19d1818acca1a1dd082a3a790c9c85a353fa3546f8d"
+    }
+  ]
+}

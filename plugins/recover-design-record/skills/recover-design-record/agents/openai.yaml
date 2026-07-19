@@ -1,0 +1,6 @@
+interface:
+  display_name: "Recover Design Record"
+  short_description: "Recover reviewed architecture decisions from a recorded session"
+  default_prompt: "Use $recover-design-record:recover-design-record to recover a design record from a recorded architecture session."
+policy:
+  allow_implicit_invocation: false

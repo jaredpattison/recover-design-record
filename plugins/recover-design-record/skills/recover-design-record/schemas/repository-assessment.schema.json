@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "repositoryCommit", "results"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "repositoryCommit": { "type": "string", "minLength": 7 },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claimId", "status", "summary", "facts"],
+        "properties": {
+          "claimId": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["supported", "contradicted", "not-found", "ambiguous"]
+          },
+          "summary": { "type": "string", "minLength": 1 },
+          "facts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "statement", "path", "startLine", "endLine", "verified"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+                "statement": { "type": "string", "minLength": 1 },
+                "path": { "type": "string", "minLength": 1 },
+                "startLine": { "type": "integer", "minimum": 1 },
+                "endLine": { "type": "integer", "minimum": 1 },
+                "verified": { "type": "boolean", "const": true }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

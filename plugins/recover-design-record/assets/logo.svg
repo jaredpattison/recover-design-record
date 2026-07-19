@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Recover Design Record">
+  <rect width="128" height="128" rx="24" fill="#101828"/>
+  <path d="M24 30h80v58H24z" fill="#fff" opacity=".96"/>
+  <path d="M36 72 52 54l15 13 22-24" fill="none" stroke="#12B76A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45 101h38" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="91" cy="42" r="7" fill="#F79009"/>
+</svg>

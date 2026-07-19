@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "repositoryCommit": "a3b818a98cf41ee0e8925ad4f3e4454c45dd7b02",
+  "results": [
+    {
+      "claimId": "decision-async",
+      "status": "not-found",
+      "summary": "No repository evidence establishes a decision to move Sharp processing behind a managed queue.",
+      "facts": []
+    },
+    {
+      "claimId": "assumption-storage",
+      "status": "supported",
+      "summary": "The current request path downloads original image objects from Supabase Storage before Sharp processing.",
+      "facts": [
+        {
+          "id": "fact-assumption-storage-1",
+          "statement": "loadImageFromSupabase downloads the requested object from the configured Supabase Storage bucket and path.",
+          "path": "index.ts",
+          "startLine": 9,
+          "endLine": 12,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "claimId": "rejected-kafka",
+      "status": "not-found",
+      "summary": "No repository evidence mentions Kafka or an operational-cost rationale for rejecting it.",
+      "facts": []
+    },
+    {
+      "claimId": "assumption-worker",
+      "status": "contradicted",
+      "summary": "Sharp processing is awaited by the API response handler and its output is piped directly to that response, rather than being run in a worker outside the request path.",
+      "facts": [
+        {
+          "id": "fact-assumption-worker-1",
+          "statement": "getStreamableImage creates a Sharp instance from the downloaded image buffer and awaits its metadata.",
+          "path": "index.ts",
+          "startLine": 99,
+          "endLine": 104,
+          "verified": true
+        },
+        {
+          "id": "fact-assumption-worker-2",
+          "statement": "loadImageSafely awaits getStreamableImage, then pipes the resulting stream to apiRes.",
+          "path": "index.ts",
+          "startLine": 154,
+          "endLine": 166,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "claimId": "question-retries",
+      "status": "ambiguous",
+      "summary": "The code configures a five-day HTTP cache lifetime, but does not establish retry ownership or whether that cache lifetime represents retention of generated variants.",
+      "facts": [
+        {
+          "id": "fact-question-retries-1",
+          "statement": "The standard cache time is defined as five days and assigned to both thumbnail and full-image loader options.",
+          "path": "index.ts",
+          "startLine": 67,
+          "endLine": 81,
+          "verified": true
+        },
+        {
+          "id": "fact-question-retries-2",
+          "statement": "The response Cache-control max-age header is derived from options.standardCacheTime.",
+          "path": "index.ts",
+          "startLine": 156,
+          "endLine": 160,
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "secondary",
+  "title": "Evaluate API cache placement",
+  "date": "2026-07-18",
+  "outputPath": "docs/adr/0002-evaluate-api-cache-placement.md",
+  "bundle": "session-bundle.json",
+  "reconstruction": "session-reconstruction.json",
+  "reviewedRecord": "reviewed-design-record.json",
+  "assessment": "repository-assessment.json",
+  "provenance": "run-provenance.json",
+  "hashes": {
+    "session-bundle.json": "84e71c7b74fae73a0f620ce8436afa6cc0cab366f1d60946e78d771c09e911a0",
+    "session-reconstruction.json": "08ca90eb837d620c44a2dca46cae3bb3454db1dadc08208643c70f473d460045",
+    "reviewed-design-record.json": "22abdb6ea25d29005e721328ba2567cfd4b130837b584e0f9b6a899897d21144",
+    "repository-assessment.json": "64a1534d0126bbfc224e9a32907237022dda588ebd33a906ac703c901d7e2d8c",
+    "run-provenance.json": "7fd66bf4c875660d5c3e7bb0ddd83fed3cf2b0af5edcaa8df6fca0f3970dd83a",
+    "frames/frame-001.jpg": "325d77c2ca889d44adb0b19d1818acca1a1dd082a3a790c9c85a353fa3546f8d",
+    "session.mp4": "0cfd132894f3a4a8535e998053fa6846b270a580e9a0b386710781ad2cda0bd5"
+  }
+}

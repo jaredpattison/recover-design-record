@@ -1,0 +1,9 @@
+{
+  "mode": "replay",
+  "repositoryCommit": "secondary-fixture-commit",
+  "inputHash": "sha256:84e71c7b74fae73a0f620ce8436afa6cc0cab366f1d60946e78d771c09e911a0",
+  "skillVersion": "0.1.0",
+  "promptVersion": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "reconstructionModel": "gpt-5.6-terra"
+}

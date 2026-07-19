@@ -1,0 +1,20 @@
+{
+  "name": "recover-design-record-local",
+  "interface": {
+    "displayName": "Recover Design Record"
+  },
+  "plugins": [
+    {
+      "name": "recover-design-record",
+      "source": {
+        "source": "local",
+        "path": "./plugins/recover-design-record"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

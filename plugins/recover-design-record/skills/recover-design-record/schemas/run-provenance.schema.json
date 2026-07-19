@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mode", "repositoryCommit", "inputHash", "skillVersion", "promptVersion", "schemaVersion", "reconstructionModel"],
+  "properties": {
+    "mode": { "type": "string", "enum": ["live", "replay"] },
+    "repositoryCommit": { "type": "string", "minLength": 7 },
+    "inputHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "skillVersion": { "type": "string" },
+    "promptVersion": { "type": "string" },
+    "schemaVersion": { "type": "string" },
+    "reconstructionModel": { "type": "string" }
+  }
+}

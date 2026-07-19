@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0.0",
+  "session": {
+    "id": "image-pipeline-session",
+    "durationMs": 240000,
+    "videoPath": "session.mp4"
+  },
+  "evidence": [
+    {
+      "id": "transcript-08",
+      "type": "transcript",
+      "startMs": 82000,
+      "endMs": 88000,
+      "speaker": "Architect",
+      "text": "Kafka would work, but it is too much infrastructure for this volume."
+    },
+    {
+      "id": "transcript-12",
+      "type": "transcript",
+      "startMs": 122000,
+      "endMs": 126000,
+      "speaker": "Engineer",
+      "text": "Move this behind the queue."
+    },
+    {
+      "id": "transcript-13",
+      "type": "transcript",
+      "startMs": 126000,
+      "endMs": 132000,
+      "speaker": "Architect",
+      "text": "Agreed. Sharp runs in the worker after the managed queue."
+    },
+    {
+      "id": "transcript-14",
+      "type": "transcript",
+      "startMs": 145000,
+      "endMs": 151000,
+      "speaker": "Architect",
+      "text": "Original uploads already live in Supabase object storage before processing."
+    },
+    {
+      "id": "transcript-16",
+      "type": "transcript",
+      "startMs": 171000,
+      "endMs": 178000,
+      "speaker": "Engineer",
+      "text": "I thought Sharp was already running in a worker today."
+    },
+    {
+      "id": "transcript-19",
+      "type": "transcript",
+      "startMs": 210000,
+      "endMs": 215000,
+      "speaker": "Engineer",
+      "text": "Maybe we should add a second metadata database."
+    },
+    {
+      "id": "transcript-20",
+      "type": "transcript",
+      "startMs": 218000,
+      "endMs": 226000,
+      "speaker": "Architect",
+      "text": "Retry ownership and variant retention still need decisions."
+    },
+    {
+      "id": "frame-07",
+      "type": "frame",
+      "timeMs": 123000,
+      "path": "frames/frame-07.jpg",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "2aeabf8bbee203aa5b38cf1211cb88f699bc42428b8eddab7bcad6bb9ba0f75e"
+    },
+    {
+      "id": "frame-10",
+      "type": "frame",
+      "timeMs": 131000,
+      "path": "frames/frame-10.jpg",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "2c2e804fad32ea12e71d541035d7d2f0fcd29760775b485f2941b9e769e93bb3"
+    }
+  ]
+}

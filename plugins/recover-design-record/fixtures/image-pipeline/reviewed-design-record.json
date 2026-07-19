@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "semanticApprovedAt": "2026-07-18T12:00:00.000Z",
+  "architecture": {
+    "nodes": [
+      { "id": "api", "label": "Upload API", "evidenceIds": ["frame-07"] },
+      { "id": "storage", "label": "Object Storage", "evidenceIds": ["frame-07"] },
+      { "id": "queue", "label": "Managed Queue", "evidenceIds": ["frame-07"] },
+      { "id": "worker", "label": "Sharp Worker", "evidenceIds": ["frame-10", "transcript-13"] }
+    ],
+    "edges": [
+      { "id": "edge-1", "from": "api", "to": "storage", "label": "store original", "evidenceIds": ["frame-07"] },
+      { "id": "edge-2", "from": "storage", "to": "queue", "label": "enqueue", "evidenceIds": ["frame-07", "transcript-12"] },
+      { "id": "edge-3", "from": "queue", "to": "worker", "label": "process", "evidenceIds": ["frame-10", "transcript-12", "transcript-13"] }
+    ]
+  },
+  "claims": [
+    {
+      "id": "decision-async",
+      "kind": "decision",
+      "text": "Move Sharp processing behind a managed queue.",
+      "confidence": "high",
+      "approved": true,
+      "evidenceIds": ["transcript-12", "transcript-13", "frame-07", "frame-10"]
+    },
+    {
+      "id": "assumption-storage",
+      "kind": "assumption",
+      "text": "Original uploads already live in Supabase object storage before processing.",
+      "confidence": "high",
+      "approved": true,
+      "evidenceIds": ["transcript-14"]
+    },
+    {
+      "id": "rejected-kafka",
+      "kind": "rejected-alternative",
+      "text": "Do not use Kafka because its operational cost is excessive for expected volume.",
+      "confidence": "high",
+      "approved": true,
+      "evidenceIds": ["transcript-08"]
+    },
+    {
+      "id": "assumption-worker",
+      "kind": "assumption",
+      "text": "Sharp already runs outside the request path in a worker.",
+      "confidence": "medium",
+      "approved": true,
+      "evidenceIds": ["transcript-16"]
+    },
+    {
+      "id": "question-retries",
+      "kind": "unresolved-question",
+      "text": "Which component owns retries and how long are generated variants retained?",
+      "confidence": "high",
+      "approved": true,
+      "evidenceIds": ["transcript-20"]
+    },
+    {
+      "id": "proposal-metadata-db",
+      "kind": "proposal",
+      "text": "Add a second metadata database.",
+      "confidence": "low",
+      "approved": false,
+      "evidenceIds": ["transcript-19"]
+    }
+  ]
+}

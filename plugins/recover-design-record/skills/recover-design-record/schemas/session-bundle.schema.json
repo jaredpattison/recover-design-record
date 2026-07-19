@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "session", "evidence"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "durationMs", "videoPath"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "durationMs": { "type": "integer", "minimum": 1, "maximum": 300000 },
+        "videoPath": { "type": "string", "minLength": 1 }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "type", "startMs", "endMs", "speaker", "text"],
+            "properties": {
+              "id": { "type": "string" },
+              "type": { "const": "transcript" },
+              "startMs": { "type": "integer", "minimum": 0 },
+              "endMs": { "type": "integer", "minimum": 0 },
+              "speaker": { "type": "string" },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "type", "timeMs", "path", "width", "height", "sha256"],
+            "properties": {
+              "id": { "type": "string" },
+              "type": { "const": "frame" },
+              "timeMs": { "type": "integer", "minimum": 0 },
+              "path": { "type": "string", "minLength": 1 },
+              "width": { "type": "integer", "minimum": 1 },
+              "height": { "type": "integer", "minimum": 1 },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "type", "path", "width", "height", "sha256"],
+            "properties": {
+              "id": { "type": "string" },
+              "type": { "const": "board-photo" },
+              "path": { "type": "string", "minLength": 1 },
+              "width": { "type": "integer", "minimum": 1 },
+              "height": { "type": "integer", "minimum": 1 },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
