@@ -24,7 +24,7 @@ Deadline: **Tuesday, July 21, 2026 at 5:00 PM PT**.
 - [x] Prepared replay tested fresh against the pinned target repository.
 - [x] `/feedback` captured from the primary Codex development thread: `019f78ef-4ad0-75f0-b0a5-3b326ffde035`.
 - [x] Voiceover demo is under three minutes and explicitly covers Codex and GPT-5.6.
-- [x] Demo uploaded unlisted to YouTube: https://youtu.be/fQDRExGVixo
+- [x] Clear 2:15 demo uploaded unlisted to YouTube: https://youtu.be/roRfLU9C-0k
 - [x] YouTube link works in an unauthenticated browser.
 - [x] Devpost project name, story, category, judge instructions, and Session ID entered.
 - [x] Public repository created, pushed, and tested through remote marketplace installation: https://github.com/jaredpattison/recover-design-record

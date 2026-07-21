@@ -25,7 +25,7 @@ Codex conversation is the interaction UI. Mermaid and ADR are the result UI. Git
 
 Build Week MVP. Supported and tested on macOS only.
 
-[Watch the 2:50 Build Week demo](https://youtu.be/fQDRExGVixo). The video and prepared replay clearly disclose their staged, hash-checked sample evidence.
+[Watch the 2:15 Build Week demo](https://youtu.be/roRfLU9C-0k). The video and prepared replay clearly disclose their staged, hash-checked sample evidence.
 
 ## Requirements
 
