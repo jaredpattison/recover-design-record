@@ -27,10 +27,10 @@ Deadline: **Tuesday, July 21, 2026 at 5:00 PM PT**.
 - [x] Demo uploaded unlisted to YouTube: https://youtu.be/fQDRExGVixo
 - [x] YouTube link works in an unauthenticated browser.
 - [x] Devpost project name, story, category, judge instructions, and Session ID entered.
-- [ ] Public repository created, pushed, and tested through remote marketplace installation.
-- [ ] Public repository URL and YouTube URL confirmed in Devpost.
-- [ ] Devpost terms accepted and project submitted.
-- [ ] Devpost My Projects page confirms **Submitted**.
+- [x] Public repository created, pushed, and tested through remote marketplace installation: https://github.com/jaredpattison/recover-design-record
+- [x] Public repository URL and YouTube URL confirmed in Devpost.
+- [x] Devpost terms accepted and project submitted: https://devpost.com/software/tbd-x4pju7
+- [x] Devpost My Projects page confirms **Submitted**.
 
 ## Judge commands
 
