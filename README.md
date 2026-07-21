@@ -25,6 +25,8 @@ Codex conversation is the interaction UI. Mermaid and ADR are the result UI. Git
 
 Build Week MVP. Supported and tested on macOS only.
 
+[Watch the 2:50 Build Week demo](https://youtu.be/fQDRExGVixo). The video and prepared replay clearly disclose their staged, hash-checked sample evidence.
+
 ## Requirements
 
 - macOS
@@ -69,7 +71,14 @@ codex plugin marketplace add "$PWD"
 codex plugin add recover-design-record@recover-design-record-local
 ```
 
-A published repository can be added directly with `codex plugin marketplace add OWNER/REPOSITORY`. Restart Codex after installation if the skill does not appear immediately.
+Install directly from the public repository:
+
+```bash
+codex plugin marketplace add jaredpattison/recover-design-record
+codex plugin add recover-design-record@recover-design-record-local
+```
+
+Restart Codex after installation if the skill does not appear immediately.
 
 ## Run prepared replay
 
@@ -234,7 +243,7 @@ Participants reject Kafka as excessive, say “move this behind the queue,” in
 
 Pinned repository evidence supports that originals already live in Supabase Storage, while showing that Sharp currently runs in `loadImageSafely` and pipes output directly to the API response. This produces genuine `supported` and `contradicted` results without instructing Codex to find either.
 
-Fixture session is staged and disclosed. Bundled replay media and stills are synthesized rehearsal artifacts pending replacement with the final physical recording; repository evidence is genuine.
+Fixture session is staged and disclosed. Bundled replay media and stills are synthesized sample artifacts so judges can inspect and hash-check every input; repository evidence is genuine.
 
 ## Build Week and Codex collaboration
 

@@ -1,6 +1,6 @@
 # Primary demo fixture: asynchronous image pipeline
 
-**Disclosure:** This is a staged architecture session created for the Build Week demo. The target repository evidence is genuine. The replay currently bundles synthesized rehearsal media and generated stills matching the script and board specification so inputs are inspectable and hash-covered; replace them with the final physical recording and extracted frames before submission.
+**Disclosure:** This is a staged architecture session created for the Build Week demo. The target repository evidence is genuine. The prepared replay bundles synthesized sample media and generated stills matching the script and board specification so every input is inspectable and hash-covered.
 
 ## Recording setup
 
